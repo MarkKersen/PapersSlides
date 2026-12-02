@@ -39,7 +39,7 @@
       PhD in Finance from <strong>Goethe University Frankfurt</strong>.
     </p>
     <ul class="links">
-      <li><a href="mailto:mark.kerssenfischer@bundesbank.de">Email</a></li>
+      <li><a href="#contact" class="js-email" data-label="Email">Email</a></li>
       <li><a href="https://scholar.google.com/citations?user=BnkFKmkAAAAJ" rel="noopener">Google&nbsp;Scholar</a></li>
       <li><a href="https://ideas.repec.org/f/pke298.html" rel="noopener">IDEAS/RePEc</a></li>
     </ul>
@@ -295,7 +295,7 @@
       Deutsche Bundesbank<br />
       Wilhelm-Epstein-Stra&szlig;e 14<br />
       60431 Frankfurt am Main, Germany<br />
-      <a href="mailto:mark.kerssenfischer@bundesbank.de">mark.kerssenfischer@bundesbank.de</a>
+      <span class="js-email">firstname.lastname at bundesbank.de</span>
     </address>
   </section>
 
@@ -307,6 +307,20 @@
   </div>
 </footer>
 
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+// Assemble the email address at runtime so it never appears in the page source.
+(function () {
+  var u = ['kerssenfischer', 'mark'].reverse().join('.');
+  var d = ['de', 'bundesbank'].reverse().join('.');
+  var addr = u + String.fromCharCode(64) + d;
+  document.querySelectorAll('.js-email').forEach(function (el) {
+    var a = document.createElement('a');
+    a.href = 'mail' + 'to:' + addr;
+    a.textContent = el.getAttribute('data-label') || addr;
+    el.replaceWith(a);
+  });
+})();
+</script>
 </body>
 </html>
